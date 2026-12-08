@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b18">
+    <meta name="description" content="QuizNova - Challenge your knowledge with exciting randomized quizzes.">
+    <title>QuizNova | Challenge Your Mind</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <header class="navbar">
+        <button class="logo" id="home-btn" aria-label="QuizNova home">
+            <span class="logo-icon">✦</span>
+            Quiz<span>Nova</span>
+        </button>
+
+        <div class="high-score">
+            🏆 Best: <span id="high-score">0</span>/10
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Homepage -->
+        <section id="home-screen" class="screen active">
+
+            <div class="hero">
+                <div class="tag">✦ THE ULTIMATE BRAIN CHALLENGE</div>
+
+                <h1>Challenge your mind.<br>
+                    <span class="gradient-text">Unleash your potential.</span>
+                </h1>
+
+                <p>
+                    Explore exciting questions, race against time
+                    and discover how much you really know.
+                </p>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <strong>60+</strong>
+                    <span>Questions</span>
+                </div>
+                <div class="stat">
+                    <strong>5</strong>
+                    <span>Quiz Modes</span>
+                </div>
+                <div class="stat">
+                    <strong>15s</strong>
+                    <span>Per Question</span>
+                </div>
+            </div>
+
+            <h2 class="section-title">Choose your category</h2>
+
+            <div class="categories" id="categories">
+
+                <button class="category" data-category="general" aria-pressed="false">
+                    <span class="category-icon">🌍</span>
+                    <strong>General Knowledge</strong>
+                    <small>Explore the world</small>
+                </button>
+
+                <button class="category" data-category="science" aria-pressed="false">
+                    <span class="category-icon">🧪</span>
+                    <strong>Science</strong>
+                    <small>Discover the universe</small>
+                </button>
+
+                <button class="category" data-category="math" aria-pressed="false">
+                    <span class="category-icon">📐</span>
+                    <strong>Mathematics</strong>
+                    <small>Master the numbers</small>
+                </button>
+
+                <button class="category" data-category="technology" aria-pressed="false">
+                    <span class="category-icon">💻</span>
+                    <strong>Technology</strong>
+                    <small>Explore the digital world</small>
+                </button>
+
+                <button class="category mixed selected" data-category="mixed" aria-pressed="true">
+                    <span class="category-icon">⚡</span>
+                    <strong>Mixed Challenge</strong>
+                    <small>A little bit of everything</small>
+                </button>
+
+            </div>
+
+            <button id="start-btn" class="primary-btn start-btn">
+                Start Quiz →
+            </button>
+
+            <p class="hint">10 questions · 15 seconds each · Unlimited attempts</p>
+
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+
+            <div class="quiz-top">
+                <span class="tag" id="category-label">Mixed Challenge</span>
+                <button id="quit-btn" class="text-btn">✕ Quit Quiz</button>
+            </div>
+
+            <div class="glass-card quiz-card">
+
+                <div class="quiz-meta">
+                    <div>
+                        <small>QUESTION</small>
+                        <strong id="question-number">01 / 10</strong>
+                    </div>
+
+                    <div class="timer" id="timer">
+                        <span>◷</span>
+                        <span id="time-left">15</span>s
+                    </div>
+
+                    <div class="score-box">
+                        <small>SCORE</small>
+                        <strong id="live-score">0</strong>
+                    </div>
+                </div>
+
+                <div class="progress-track"
+                     role="progressbar"
+                     aria-label="Quiz progress"
+                     aria-valuemin="0"
+                     aria-valuemax="10"
+                     aria-valuenow="0"
+                     id="progress-track">
+                    <div id="progress-bar"></div>
+                </div>
+
+                <h2 id="question-text"></h2>
+
+                <div id="answer-options" class="answer-options"></div>
+
+                <div class="quiz-bottom">
+                    <p id="feedback" aria-live="polite"></p>
+
+                    <button id="next-btn" class="primary-btn" disabled>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <p class="hint">Trust your instincts. Every second counts!</p>
+
+        </section>
+
+        <!-- Results Screen -->
+        <section id="result-screen" class="screen">
+
+            <div class="glass-card result-card">
+
+                <div class="result-icon" id="result-icon">🏆</div>
+
+                <div class="tag">CHALLENGE COMPLETE</div>
+
+                <h1>Quiz Completed!</h1>
+
+                <p id="performance-feedback"></p>
+
+                <div class="score-ring" id="score-ring">
+                    <div class="score-inner">
+                        <strong id="final-score">0/10</strong>
+                        <span>Your Score</span>
+                    </div>
+                </div>
+
+                <div class="result-stats">
+                    <div>
+                        <strong id="accuracy">0%</strong>
+                        <small>Accuracy</small>
+                    </div>
+
+                    <div>
+                        <strong id="correct-count" class="green">0</strong>
+                        <small>Correct</small>
+                    </div>
+
+                    <div>
+                        <strong id="wrong-count" class="red">0</strong>
+                        <small>Incorrect</small>
+                    </div>
+
+                    <div>
+                        <strong id="timeout-count">0</strong>
+                        <small>Timed Out</small>
+                    </div>
+                </div>
+
+                <p id="record-message" class="record-message"></p>
+
+                <div class="result-actions">
+                    <button id="restart-btn" class="primary-btn">
+                        ↻ Play Again
+                    </button>
+
+                    <button id="back-home-btn" class="secondary-btn">
+                        Back to Home
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>✦ QuizNova — Stay curious. Keep learning.</p>
+        <small>Built for curious minds.</small>
+    </footer>
+
+</body>
+</html>
